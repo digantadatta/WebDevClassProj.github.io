@@ -48,12 +48,12 @@ The site is served by GitHub Pages from the root (`/`) of the `main` branch. Mer
 
 ## Checks
 
-Two checks are included. For now they are run by hand (a GitHub Actions workflow to run them automatically is not part of this change):
+Two checks run automatically in GitHub Actions (`.github/workflows/ci.yml`) on every pull request and on pushes to `main`:
 
 1. HTML validation with [html-validate](https://html-validate.org/), using the rules in `.htmlvalidate.json`. Minor style issues are warnings; real HTML errors fail the check.
 2. A link check that makes sure local `href` and `src` links in the HTML files point to files that exist (case-sensitive, as on GitHub Pages).
 
-They need Node.js:
+To run them locally you need Node.js:
 
 ```
 npx html-validate@9.7.2 --config .htmlvalidate.json index.html "projects/**/*.html"
