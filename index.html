@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="List of web development class projects with contributor details. Includes a Whack A Mole browser game.">
     <title>Class Projects List</title>
     <style>
         /* Styles for the loader page */
@@ -114,8 +115,8 @@
     <header>
         <h1>WebDev Projects List</h1>
     </header>
-    <button class="dark-light-button" onclick="toggleDarkMode()">🌙</button>
-    <div class="container">
+    <button type="button" class="dark-light-button" onclick="toggleDarkMode()" aria-label="Toggle dark and light mode">🌙</button>
+    <main class="container">
         <table>
             <thead>
                 <tr>
@@ -127,7 +128,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td><a href="projects\whack_a_mole\mole.html" style="color: #4a90e2;">Whack A Mole</a></td>
+                    <td><a href="projects/whack_a_mole/mole.html" style="color: #4a90e2;">Whack A Mole</a></td>
                     <td>Diganta Datta</td>
                     <td>500116865</td>
                     <td>Batch B2</td>
@@ -136,7 +137,7 @@
                 <!-- Add more projects and contributors as needed -->
             </tbody>
         </table>
-    </div>
+    </main>
     <script>
         // Hide the loader and show the main content after a delay (simulating loading time)
         setTimeout(function() {

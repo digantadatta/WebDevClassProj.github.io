@@ -55,7 +55,7 @@ function clickListener(event) {
 
 function showMole() {
     const selectedPlace = place[Math.floor(Math.random() * place.length)];
-    selectedPlace.style.backgroundImage = "url('mole.PNG')";
+    selectedPlace.style.backgroundImage = "url('mole.png')";
     setTimeout(() => {
         selectedPlace.style.backgroundImage = "";
     }, moleTime);

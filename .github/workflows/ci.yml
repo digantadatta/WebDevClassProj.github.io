@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Pre-existing minor issues are reported as warnings (see .htmlvalidate.json)
+      # and do not fail the build; only real HTML errors do.
+      - name: Validate HTML
+        run: npx --yes html-validate@9.7.2 --config .htmlvalidate.json index.html "projects/**/*.html"
+
+      - name: Check local links
+        run: node .github/scripts/check-links.js
